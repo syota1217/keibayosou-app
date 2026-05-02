@@ -31,6 +31,8 @@
     --bg-mint: #e4f7ed;
     --bg-cream: #fff6d8;
     --bg-lavender: #f0e4ff;
+    --bg-turf: #e9f5e0;
+    --bg-dirt: #f5ead8;
 
     --pink: #ff8fa8;
     --pink-deep: #ff6b8a;
@@ -41,6 +43,8 @@
     --cream-deep: #ffb84a;
     --lavender: #b69cf5;
     --lavender-deep: #8e6dd4;
+    --turf-color: #5a9c3a;
+    --dirt-color: #b8884a;
 
     --text-main: #5a4a55;
     --text-soft: #8a7a85;
@@ -526,7 +530,6 @@
   .form-grid { display: grid; gap: 12px; }
   .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
   .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
-  .form-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
   .form-field label {
     display: block; font-size: 11px;
     color: var(--text-soft); margin-bottom: 4px; font-weight: 700;
@@ -547,22 +550,63 @@
   .form-field select:focus,
   .form-field textarea:focus { border-color: var(--pink); background: white; }
 
-  /* 距離区分の表示 */
-  .band-row {
+  /* 馬場切替タブ */
+  .surf-tabs {
+    display: flex; gap: 6px;
+    background: var(--bg-soft);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    width: fit-content;
+  }
+  .surf-tab {
+    background: transparent; border: none;
+    color: var(--text-soft);
+    padding: 8px 18px;
+    font-family: inherit; font-size: 13px;
+    cursor: pointer;
+    font-weight: 700;
+    border-radius: 9px;
+    transition: all 0.2s;
+  }
+  .surf-tab:hover { color: var(--pink-deep); }
+  .surf-tab.active.turf {
+    background: var(--bg-turf);
+    color: var(--turf-color);
+    box-shadow: 0 2px 6px rgba(90, 156, 58, 0.2);
+  }
+  .surf-tab.active.dirt {
+    background: var(--bg-dirt);
+    color: var(--dirt-color);
+    box-shadow: 0 2px 6px rgba(184, 136, 74, 0.2);
+  }
+
+  .surf-pane { display: none; }
+  .surf-pane.active { display: block; animation: fadeUp 0.2s ease; }
+
+  /* 距離区分テーブル */
+  .band-table {
+    border: 2px solid var(--line);
+    border-radius: 12px; overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  /* 騎手用: ラベル/騎乗/1着/2着/3着/勝率/SCORE */
+  .band-row.jockey-band {
     display: grid;
+    grid-template-columns: 130px 70px 60px 60px 60px 70px 70px;
     align-items: center;
     gap: 10px;
-    padding: 12px 14px;
+    padding: 10px 14px;
     border-bottom: 1px solid var(--line-soft);
     background: white;
   }
-  .band-row:last-child { border-bottom: none; }
-  .band-row.alt { background: var(--bg-soft); }
-  /* 騎手用: ラベル/最小/最大/騎乗/1着/2着/3着/勝率/SCORE */
-  .band-row.jockey-band {
-    grid-template-columns: 110px 70px 70px 70px 60px 60px 60px 70px 70px;
-  }
+  .band-row.jockey-band:last-child { border-bottom: none; }
+  .band-row.jockey-band.alt { background: var(--bg-soft); }
   .band-row.jockey-band-header {
+    display: grid;
+    grid-template-columns: 130px 70px 60px 60px 60px 70px 70px;
+    gap: 10px;
     background: var(--bg-pink);
     color: var(--pink-deep);
     font-size: 11px; font-weight: 800;
@@ -572,11 +616,22 @@
   }
   .band-row.jockey-band-header div:first-child { text-align: left; }
 
-  /* 種牡馬距離用: ラベル/最小/最大/勝率/複勝率/SCORE */
+  /* 種牡馬距離用: ラベル/勝率/複勝率/SCORE */
   .band-row.sire-band {
-    grid-template-columns: 110px 70px 70px 1fr 1fr 70px;
+    display: grid;
+    grid-template-columns: 130px 1fr 1fr 70px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line-soft);
+    background: white;
   }
+  .band-row.sire-band:last-child { border-bottom: none; }
+  .band-row.sire-band.alt { background: var(--bg-soft); }
   .band-row.sire-band-header {
+    display: grid;
+    grid-template-columns: 130px 1fr 1fr 70px;
+    gap: 10px;
     background: var(--bg-pink);
     color: var(--pink-deep);
     font-size: 11px; font-weight: 800;
@@ -586,11 +641,6 @@
   }
   .band-row.sire-band-header div:first-child { text-align: left; }
 
-  .band-table {
-    border: 2px solid var(--line);
-    border-radius: 12px; overflow: hidden;
-    margin-bottom: 8px;
-  }
   .band-label {
     font-weight: 700; color: var(--text-main); font-size: 13px;
   }
@@ -605,6 +655,10 @@
     outline: none; width: 100%;
   }
   .band-input:focus { border-color: var(--pink); background: white; }
+  .surf-pane.turf .band-input { background: var(--bg-turf); }
+  .surf-pane.dirt .band-input { background: var(--bg-dirt); }
+  .surf-pane.turf .band-input:focus,
+  .surf-pane.dirt .band-input:focus { background: white; border-color: var(--pink); }
   .band-summary {
     font-size: 12px; font-weight: 800;
     color: var(--pink-deep);
@@ -649,7 +703,7 @@
   .record-input:focus { border-color: var(--pink); }
   .record-summary { color: var(--pink-deep); font-size: 12px; font-weight: 800; }
 
-  /* 舞台適性のテーブル(マス目方式) */
+  /* 舞台適性のテーブル */
   .stage-table-wrap {
     border: 2px solid var(--line);
     border-radius: 12px;
@@ -724,13 +778,6 @@
     color: var(--text-light);
     font-weight: 700;
     text-align: center;
-  }
-  .stage-table-section-divider {
-    background: var(--lavender) !important;
-    color: white !important;
-    font-size: 12px !important;
-    padding: 10px !important;
-    text-align: center !important;
   }
 
   .db-list-grid { display: grid; gap: 10px; }
@@ -864,12 +911,11 @@
       grid-template-columns: 42px 1fr 90px 75px 75px 75px 75px 70px;
       gap: 8px;
     }
-    .form-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
     .band-row.jockey-band, .band-row.jockey-band-header {
-      grid-template-columns: 90px 60px 60px 60px 50px 50px 50px 60px 60px;
+      grid-template-columns: 110px 60px 50px 50px 50px 60px 60px;
     }
     .band-row.sire-band, .band-row.sire-band-header {
-      grid-template-columns: 90px 60px 60px 1fr 1fr 60px;
+      grid-template-columns: 110px 1fr 1fr 60px;
     }
   }
   @media (max-width: 800px) {
@@ -882,7 +928,7 @@
     .horses-header { display: none; }
     .horse-card { padding: 14px; }
     .top-picks { grid-template-columns: 1fr; }
-    .form-grid.cols-2, .form-grid.cols-3, .form-grid.cols-4 { grid-template-columns: 1fr; }
+    .form-grid.cols-2, .form-grid.cols-3 { grid-template-columns: 1fr; }
     .band-row.jockey-band, .band-row.jockey-band-header,
     .band-row.sire-band, .band-row.sire-band-header {
       grid-template-columns: 1fr 1fr;
@@ -1092,8 +1138,7 @@
       <div class="section-title-line"></div>
     </div>
     <div class="info-text">
-      競馬場別の成績と、距離区分(短距離/マイル/中距離など)別の成績を記録できます。
-      区分の範囲(○○m〜○○m)は自由に変更可能です ♪
+      競馬場別の成績と、距離区分(芝/ダート別)の成績を記録できます ♪
     </div>
     <div class="actions">
       <button class="btn btn-mint" id="newJockeyBtn">+ 新規騎手を登録</button>
@@ -1110,8 +1155,7 @@
       <div class="section-title-line"></div>
     </div>
     <div class="info-text">
-      種牡馬ごとに「距離適性(区分別)」と「舞台適性(芝/ダ × 競馬場)」を勝率と複勝率で記録します。
-      最初から距離区分が用意されているので数値を入れるだけでOK ✨
+      種牡馬ごとに「距離適性(芝/ダート別)」と「舞台適性(芝/ダ × 競馬場)」を勝率と複勝率で記録します ✨
     </div>
     <div class="actions">
       <button class="btn btn-lavender" id="newSireBtn">+ 新規種牡馬を登録</button>
@@ -1208,18 +1252,22 @@ const COURSES = ['東京', '中山', '阪神', '京都', '中京', '新潟', '�
 const SURFACES = ['芝', 'ダ'];
 const COMMON_DISTANCES = [1000, 1150, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 3000, 3200, 3400, 3600];
 
-// 距離区分のデフォルト定義
+// 距離区分(固定)
 const DEFAULT_BANDS = [
-  { key: 'sprint',  label: '短距離',   min: 1000, max: 1300 },
-  { key: 'mile',    label: 'マイル',   min: 1400, max: 1700 },
-  { key: 'mid',     label: '中距離',   min: 1800, max: 2000 },
-  { key: 'midlong', label: '中長距離', min: 2100, max: 2400 },
-  { key: 'long',    label: '長距離',   min: 2500, max: 3600 },
+  { key: 'b1200',     label: '〜1200m',     min: 0,    max: 1200 },
+  { key: 'b1300_1400', label: '1300-1400m', min: 1300, max: 1400 },
+  { key: 'b1500_1600', label: '1500-1600m', min: 1500, max: 1600 },
+  { key: 'b1700_1800', label: '1700-1800m', min: 1700, max: 1800 },
+  { key: 'b1900_2000', label: '1900-2000m', min: 1900, max: 2000 },
+  { key: 'b2100_2200', label: '2100-2200m', min: 2100, max: 2200 },
+  { key: 'b2300_2400', label: '2300-2400m', min: 2300, max: 2400 },
+  { key: 'b2500_2800', label: '2500-2800m', min: 2500, max: 2800 },
+  { key: 'b2801plus', label: '2801m〜',    min: 2801, max: 9999 },
 ];
 
 const HORSE_DB_KEY = 'umami_horse_db_v3';
-const JOCKEY_DB_KEY = 'umami_jockey_db_v3';
-const SIRE_DB_KEY = 'umami_sire_db_v2';
+const JOCKEY_DB_KEY = 'umami_jockey_db_v4';
+const SIRE_DB_KEY = 'umami_sire_db_v3';
 const RACE_DB_KEY = 'umami_race_db';
 
 const SCORE_KEYS = ['ability', 'sire', 'jockey'];
@@ -1248,11 +1296,16 @@ function emptyHorse(name = '') {
   return { name, sire: '', stable: '', updatedAt: Date.now() };
 }
 
+// 騎手の距離区分(芝/ダ × 距離)
 function defaultJockeyBands() {
-  return DEFAULT_BANDS.map(b => ({
-    key: b.key, label: b.label, min: b.min, max: b.max,
-    rides: 0, wins: 0, second: 0, third: 0
-  }));
+  const bands = {};
+  SURFACES.forEach(surf => {
+    bands[surf] = DEFAULT_BANDS.map(b => ({
+      key: b.key, label: b.label, min: b.min, max: b.max,
+      rides: 0, wins: 0, second: 0, third: 0
+    }));
+  });
+  return bands;
 }
 
 function emptyJockey(name = '') {
@@ -1268,15 +1321,19 @@ function emptyJockey(name = '') {
   };
 }
 
+// 種牡馬距離適性(芝/ダ × 距離)
 function defaultSireDistBands() {
-  return DEFAULT_BANDS.map(b => ({
-    key: b.key, label: b.label, min: b.min, max: b.max,
-    winRate: 0, showRate: 0
-  }));
+  const bands = {};
+  SURFACES.forEach(surf => {
+    bands[surf] = DEFAULT_BANDS.map(b => ({
+      key: b.key, label: b.label, min: b.min, max: b.max,
+      winRate: 0, showRate: 0
+    }));
+  });
+  return bands;
 }
 
 function defaultSireStageGrid() {
-  // 芝/ダ × 各競馬場 のマトリクス
   const grid = {};
   SURFACES.forEach(s => {
     grid[s] = {};
@@ -1309,18 +1366,27 @@ function loadDBs() {
 
   // 騎手DB マイグレーション
   Object.values(jockeyDB).forEach(j => {
-    if (!j.bands) {
-      // 旧フォーマットがあれば変換、なければデフォルト
+    if (!j.bands || Array.isArray(j.bands)) {
+      // 旧フォーマット(配列)→芝のみへ移行 or 完全に空のデフォルト
+      const oldBands = Array.isArray(j.bands) ? j.bands : [];
       j.bands = defaultJockeyBands();
+      // 旧データを芝に流し込みは省略(区分が変わったため)
     }
+    if (!j.bands['芝']) j.bands['芝'] = defaultJockeyBands()['芝'];
+    if (!j.bands['ダ']) j.bands['ダ'] = defaultJockeyBands()['ダ'];
     if (!j.courseStats) {
       j.courseStats = {};
       COURSES.forEach(c => j.courseStats[c] = { rides: 0, wins: 0, second: 0, third: 0 });
     }
   });
+
   // 種牡馬DB マイグレーション
   Object.values(sireDB).forEach(s => {
-    if (!s.distBands) s.distBands = defaultSireDistBands();
+    if (!s.distBands || Array.isArray(s.distBands)) {
+      s.distBands = defaultSireDistBands();
+    }
+    if (!s.distBands['芝']) s.distBands['芝'] = defaultSireDistBands()['芝'];
+    if (!s.distBands['ダ']) s.distBands['ダ'] = defaultSireDistBands()['ダ'];
     if (!s.stageGrid) s.stageGrid = defaultSireStageGrid();
   });
 
@@ -1368,13 +1434,14 @@ function formatDate(ts) {
   return `${d.getFullYear()}/${(d.getMonth()+1).toString().padStart(2,'0')}/${d.getDate().toString().padStart(2,'0')}`;
 }
 
-// 該当距離を含む区分を見つける
-function findBandForDistance(bands, distance) {
-  if (!bands || !distance) return null;
-  return bands.find(b => distance >= b.min && distance <= b.max) || null;
+// 該当距離を含む区分のキーを取得
+function findBandKeyForDistance(distance) {
+  if (!distance) return null;
+  const found = DEFAULT_BANDS.find(b => distance >= b.min && distance <= b.max);
+  return found ? found.key : null;
 }
 
-// 騎手の着度数 → スコア(0-100)
+// 騎手の着度数→スコア
 function jockeyRecordToScore(rec) {
   const rides = rec.rides || 0;
   if (rides === 0) return null;
@@ -1387,12 +1454,12 @@ function jockeyRecordToScore(rec) {
   return scaled * confidence + 50 * (1 - confidence);
 }
 
-// 勝率・複勝率 → スコア(0-100)
+// 勝率・複勝率→スコア
 function rateToScore(winRate, showRate) {
   if (winRate == null && showRate == null) return null;
   const wr = winRate != null ? winRate : 0;
   const sr = showRate != null ? showRate : 0;
-  if (wr === 0 && sr === 0) return null; // 未入力扱い
+  if (wr === 0 && sr === 0) return null;
   const winPart = (wr - 8) * 2.5 + 50;
   const showPart = (sr - 23) * 1.2 + 50;
   let score = winPart * 0.4 + showPart * 0.6;
@@ -1400,7 +1467,7 @@ function rateToScore(winRate, showRate) {
 }
 
 // =========================
-// レース条件
+// レース条件・ウェイト
 // =========================
 function getRaceContext() {
   return {
@@ -1430,16 +1497,23 @@ function calcJockeyScore(jockeyName, ctx) {
   const courseScore = (ctx.course && j.courseStats && j.courseStats[ctx.course])
     ? jockeyRecordToScore(j.courseStats[ctx.course])
     : null;
-  const band = ctx.distance ? findBandForDistance(j.bands, ctx.distance) : null;
-  const distScore = band ? jockeyRecordToScore(band) : null;
-  const overall = j.overall || 50;
 
+  let distScore = null;
+  if (ctx.distance && ctx.surface && j.bands && j.bands[ctx.surface]) {
+    const bandKey = findBandKeyForDistance(ctx.distance);
+    if (bandKey) {
+      const band = j.bands[ctx.surface].find(b => b.key === bandKey);
+      if (band) distScore = jockeyRecordToScore(band);
+    }
+  }
+
+  const overall = j.overall || 50;
   const parts = [];
   if (courseScore != null) parts.push(courseScore);
   if (distScore != null) parts.push(distScore);
   parts.push(overall);
   const score = parts.reduce((a,b)=>a+b, 0) / parts.length;
-  return { score, courseScore, distScore, overall, band };
+  return { score, courseScore, distScore, overall };
 }
 
 function calcSireScore(sireName, ctx) {
@@ -1447,20 +1521,22 @@ function calcSireScore(sireName, ctx) {
   const s = sireDB[sireName];
   if (!s) return { score: 50, distScore: null, stageScore: null };
 
-  // 距離適性
+  // 距離適性(芝/ダ別)
   let distScore = null;
-  if (ctx.distance) {
-    const band = findBandForDistance(s.distBands, ctx.distance);
-    if (band) distScore = rateToScore(band.winRate, band.showRate);
+  if (ctx.distance && ctx.surface && s.distBands && s.distBands[ctx.surface]) {
+    const bandKey = findBandKeyForDistance(ctx.distance);
+    if (bandKey) {
+      const band = s.distBands[ctx.surface].find(b => b.key === bandKey);
+      if (band) distScore = rateToScore(band.winRate, band.showRate);
+    }
   }
 
-  // 舞台適性: 芝/ダ × 競馬場
+  // 舞台適性
   let stageScore = null;
   if (ctx.surface && ctx.course) {
     const cell = s.stageGrid?.[ctx.surface]?.[ctx.course];
     if (cell) stageScore = rateToScore(cell.winRate, cell.showRate);
     if (stageScore == null && ctx.surface) {
-      // フォールバック: 同馬場の平均
       const surfRow = s.stageGrid?.[ctx.surface];
       if (surfRow) {
         const scores = COURSES.map(c => rateToScore(surfRow[c]?.winRate, surfRow[c]?.showRate)).filter(v => v != null);
@@ -1573,7 +1649,7 @@ function renderRace() {
       sireDistCell = `<div class="breakdown" style="color:var(--text-light);">距離データ<br>なし</div>`;
     } else {
       const cls = sd.distScore >= 60 ? 'high' : (sd.distScore < 45 ? 'low' : '');
-      sireDistCell = `<div class="breakdown"><div>距離適性</div><div class="breakdown-val ${cls}">${sd.distScore.toFixed(0)}</div></div>`;
+      sireDistCell = `<div class="breakdown"><div>距離(${ctx.surface||'?'})</div><div class="breakdown-val ${cls}">${sd.distScore.toFixed(0)}</div></div>`;
     }
 
     let sireStageCell;
@@ -1605,7 +1681,7 @@ function renderRace() {
     container.appendChild(card);
   });
 
-  // イベント
+  // イベントバインド
   container.querySelectorAll('[data-edit-name]').forEach(el => {
     el.addEventListener('click', e => {
       const id = parseInt(e.currentTarget.dataset.editName);
@@ -1921,10 +1997,16 @@ function addHorse(data = {}) {
 function loadSample() {
   if (Object.keys(sireDB).length === 0) {
     const s1 = emptySire('ディープインパクト');
-    s1.distBands.forEach(b => {
-      if (b.key === 'mile') { b.winRate = 12.5; b.showRate = 35.0; }
-      else if (b.key === 'mid') { b.winRate = 14.0; b.showRate = 38.0; }
-      else if (b.key === 'midlong') { b.winRate = 13.0; b.showRate = 36.0; }
+    // 芝・中距離に強い
+    s1.distBands['芝'].forEach(b => {
+      if (b.key === 'b1500_1600') { b.winRate = 12.5; b.showRate = 35.0; }
+      else if (b.key === 'b1700_1800') { b.winRate = 13.5; b.showRate = 37.0; }
+      else if (b.key === 'b1900_2000') { b.winRate = 14.0; b.showRate = 38.0; }
+      else if (b.key === 'b2100_2200') { b.winRate = 13.5; b.showRate = 37.0; }
+      else if (b.key === 'b2300_2400') { b.winRate = 13.0; b.showRate = 36.0; }
+    });
+    s1.distBands['ダ'].forEach(b => {
+      if (b.key === 'b1500_1600') { b.winRate = 7.0; b.showRate = 22.0; }
     });
     s1.stageGrid['芝']['東京'] = { winRate: 15.0, showRate: 40.0 };
     s1.stageGrid['芝']['中山'] = { winRate: 11.0, showRate: 33.0 };
@@ -1933,9 +2015,14 @@ function loadSample() {
     sireDB['ディープインパクト'] = s1;
 
     const s2 = emptySire('キングカメハメハ');
-    s2.distBands.forEach(b => {
-      if (b.key === 'mile') { b.winRate = 11.0; b.showRate = 32.0; }
-      else if (b.key === 'mid') { b.winRate = 12.5; b.showRate = 34.0; }
+    // 芝もダートも万能
+    s2.distBands['芝'].forEach(b => {
+      if (b.key === 'b1500_1600') { b.winRate = 11.0; b.showRate = 32.0; }
+      else if (b.key === 'b1900_2000') { b.winRate = 12.5; b.showRate = 34.0; }
+    });
+    s2.distBands['ダ'].forEach(b => {
+      if (b.key === 'b1500_1600') { b.winRate = 11.0; b.showRate = 32.0; }
+      else if (b.key === 'b1700_1800') { b.winRate = 12.0; b.showRate = 33.0; }
     });
     s2.stageGrid['芝']['東京'] = { winRate: 12.0, showRate: 33.0 };
     s2.stageGrid['ダ']['東京'] = { winRate: 11.0, showRate: 32.0 };
@@ -1964,18 +2051,18 @@ function loadSample() {
     j1.affiliation = 'フリー'; j1.overall = 90;
     j1.courseStats['東京'] = { rides: 80, wins: 18, second: 16, third: 12 };
     j1.courseStats['中山'] = { rides: 60, wins: 12, second: 11, third: 9 };
-    j1.bands.forEach(b => {
-      if (b.key === 'mile') { b.rides = 50; b.wins = 12; b.second = 10; b.third = 7; }
-      else if (b.key === 'mid') { b.rides = 40; b.wins = 9; b.second = 8; b.third = 6; }
+    j1.bands['芝'].forEach(b => {
+      if (b.key === 'b1500_1600') { b.rides = 50; b.wins = 12; b.second = 10; b.third = 7; }
+      else if (b.key === 'b1900_2000') { b.rides = 40; b.wins = 9; b.second = 8; b.third = 6; }
     });
     jockeyDB['ルメール'] = j1;
 
     const j2 = emptyJockey('川田将雅');
     j2.affiliation = '栗東'; j2.overall = 85;
     j2.courseStats['阪神'] = { rides: 70, wins: 14, second: 12, third: 10 };
-    j2.bands.forEach(b => {
-      if (b.key === 'mile') { b.rides = 45; b.wins = 9; b.second = 8; b.third = 6; }
-      else if (b.key === 'mid') { b.rides = 35; b.wins = 7; b.second = 6; b.third = 5; }
+    j2.bands['芝'].forEach(b => {
+      if (b.key === 'b1500_1600') { b.rides = 45; b.wins = 9; b.second = 8; b.third = 6; }
+      else if (b.key === 'b1900_2000') { b.rides = 35; b.wins = 7; b.second = 6; b.third = 5; }
     });
     jockeyDB['川田将雅'] = j2;
     saveJockeyDB();
@@ -2067,8 +2154,10 @@ function openJockeyEdit(name, isNew = false) {
   editingJockeyName = name;
   if (!jockeyDB[name]) jockeyDB[name] = emptyJockey(name);
   const j = jockeyDB[name];
-  // 区分が欠けていたら補完
-  if (!j.bands || j.bands.length === 0) j.bands = defaultJockeyBands();
+  if (!j.bands || Array.isArray(j.bands)) j.bands = defaultJockeyBands();
+  if (!j.bands['芝']) j.bands['芝'] = defaultJockeyBands()['芝'];
+  if (!j.bands['ダ']) j.bands['ダ'] = defaultJockeyBands()['ダ'];
+
   document.getElementById('jockeyEditTitle').textContent = (isNew ? '🏇 新規騎手登録: ' : '🏇 編集: ') + name;
 
   let html = `
@@ -2122,39 +2211,44 @@ function openJockeyEdit(name, isNew = false) {
     </div>
 
     <div class="form-section">
-      <div class="form-section-title">📏 距離区分別成績</div>
-      <div class="band-table">
-        <div class="band-row jockey-band-header">
-          <div>区分</div>
-          <div>最小(m)</div>
-          <div>最大(m)</div>
-          <div>騎乗</div>
-          <div>1着</div>
-          <div>2着</div>
-          <div>3着</div>
-          <div>勝率</div>
-          <div>SCORE</div>
-        </div>
-        <div id="jf-bands-list">
-          ${j.bands.map((b, i) => renderJockeyBandRow(b, i)).join('')}
-        </div>
+      <div class="form-section-title">📏 距離区分別成績(芝/ダート別)</div>
+      <div class="surf-tabs" id="jf-surf-tabs">
+        <button class="surf-tab turf active" data-surf-tab="芝" data-target="jockey">🌱 芝</button>
+        <button class="surf-tab dirt" data-surf-tab="ダ" data-target="jockey">🏜 ダート</button>
       </div>
+      ${SURFACES.map(surf => `
+        <div class="surf-pane ${surf === '芝' ? 'turf active' : 'dirt'}" data-surf-pane="${surf}" data-target="jockey">
+          <div class="band-table">
+            <div class="band-row jockey-band-header">
+              <div>区分</div>
+              <div>騎乗</div>
+              <div>1着</div>
+              <div>2着</div>
+              <div>3着</div>
+              <div>勝率</div>
+              <div>SCORE</div>
+            </div>
+            <div class="jf-bands-list" data-surf="${surf}">
+              ${j.bands[surf].map((b, i) => renderJockeyBandRow(b, i, surf)).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('')}
     </div>
   `;
 
   document.getElementById('jockeyEditBody').innerHTML = html;
   document.getElementById('jockeyEditModal').classList.add('active');
+  bindSurfTabs('jockey');
   bindJockeyBandRows();
 }
 
-function renderJockeyBandRow(b, idx) {
+function renderJockeyBandRow(b, idx, surf) {
   const winRate = b.rides > 0 ? (b.wins/b.rides*100) : 0;
   const scr = jockeyRecordToScore(b);
   const altClass = idx % 2 === 1 ? 'alt' : '';
-  return `<div class="band-row jockey-band ${altClass}" data-idx="${idx}" data-key="${b.key}">
+  return `<div class="band-row jockey-band ${altClass}" data-idx="${idx}" data-key="${b.key}" data-surf="${surf}">
     <div class="band-label">${escapeHtml(b.label)}</div>
-    <input type="number" class="band-input jb-min" min="800" max="4000" step="100" value="${b.min}">
-    <input type="number" class="band-input jb-max" min="800" max="4000" step="100" value="${b.max}">
     <input type="number" class="band-input jb-rides" min="0" value="${b.rides||0}">
     <input type="number" class="band-input jb-wins" min="0" value="${b.wins||0}">
     <input type="number" class="band-input jb-second" min="0" value="${b.second||0}">
@@ -2165,7 +2259,7 @@ function renderJockeyBandRow(b, idx) {
 }
 
 function bindJockeyBandRows() {
-  document.querySelectorAll('#jf-bands-list .band-row').forEach(row => {
+  document.querySelectorAll('.jf-bands-list .band-row').forEach(row => {
     row.querySelectorAll('input').forEach(inp => {
       inp.addEventListener('input', () => {
         const rec = {
@@ -2179,6 +2273,20 @@ function bindJockeyBandRows() {
         row.querySelector('.jb-winrate').textContent = winRate.toFixed(1) + '%';
         row.querySelector('.jb-score').textContent = scr != null ? scr.toFixed(0) : '-';
       });
+    });
+  });
+}
+
+// 馬場切替タブのバインド
+function bindSurfTabs(target) {
+  document.querySelectorAll(`[data-target="${target}"][data-surf-tab]`).forEach(btn => {
+    btn.addEventListener('click', () => {
+      const surf = btn.dataset.surfTab;
+      document.querySelectorAll(`[data-target="${target}"][data-surf-tab]`).forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll(`[data-target="${target}"][data-surf-pane]`).forEach(p => p.classList.remove('active'));
+      const pane = document.querySelector(`[data-target="${target}"][data-surf-pane="${surf}"]`);
+      if (pane) pane.classList.add('active');
     });
   });
 }
@@ -2201,22 +2309,25 @@ function saveJockeyEdit() {
     j.courseStats[key][field] = parseInt(inp.value) || 0;
   });
 
-  // 距離区分別
-  const bands = [];
-  document.querySelectorAll('#jf-bands-list .band-row').forEach(row => {
-    const key = row.dataset.key;
-    const label = row.querySelector('.band-label').textContent.trim();
-    bands.push({
-      key, label,
-      min: parseInt(row.querySelector('.jb-min').value) || 0,
-      max: parseInt(row.querySelector('.jb-max').value) || 0,
-      rides: parseInt(row.querySelector('.jb-rides').value) || 0,
-      wins: parseInt(row.querySelector('.jb-wins').value) || 0,
-      second: parseInt(row.querySelector('.jb-second').value) || 0,
-      third: parseInt(row.querySelector('.jb-third').value) || 0,
+  // 距離区分別(芝/ダ)
+  if (!j.bands || Array.isArray(j.bands)) j.bands = defaultJockeyBands();
+  SURFACES.forEach(surf => {
+    j.bands[surf] = [];
+    document.querySelectorAll(`.jf-bands-list[data-surf="${surf}"] .band-row`).forEach(row => {
+      const key = row.dataset.key;
+      const label = row.querySelector('.band-label').textContent.trim();
+      const def = DEFAULT_BANDS.find(b => b.key === key);
+      j.bands[surf].push({
+        key, label,
+        min: def ? def.min : 0,
+        max: def ? def.max : 0,
+        rides: parseInt(row.querySelector('.jb-rides').value) || 0,
+        wins: parseInt(row.querySelector('.jb-wins').value) || 0,
+        second: parseInt(row.querySelector('.jb-second').value) || 0,
+        third: parseInt(row.querySelector('.jb-third').value) || 0,
+      });
     });
   });
-  j.bands = bands;
 
   if (newName !== editingJockeyName) {
     delete jockeyDB[editingJockeyName];
@@ -2239,25 +2350,36 @@ function openSireEdit(name, isNew = false) {
   editingSireName = name;
   if (!sireDB[name]) sireDB[name] = emptySire(name);
   const s = sireDB[name];
-  if (!s.distBands || s.distBands.length === 0) s.distBands = defaultSireDistBands();
+  if (!s.distBands || Array.isArray(s.distBands)) s.distBands = defaultSireDistBands();
+  if (!s.distBands['芝']) s.distBands['芝'] = defaultSireDistBands()['芝'];
+  if (!s.distBands['ダ']) s.distBands['ダ'] = defaultSireDistBands()['ダ'];
   if (!s.stageGrid) s.stageGrid = defaultSireStageGrid();
   document.getElementById('sireEditTitle').textContent = (isNew ? '🧬 新規種牡馬登録: ' : '🧬 編集: ') + name;
 
-  // 距離区分のテーブル
-  let distRowsHTML = s.distBands.map((b, i) => {
-    const scr = rateToScore(b.winRate, b.showRate);
-    const altClass = i % 2 === 1 ? 'alt' : '';
-    return `<div class="band-row sire-band ${altClass}" data-idx="${i}" data-key="${b.key}">
-      <div class="band-label">${escapeHtml(b.label)}</div>
-      <input type="number" class="band-input sb-min" min="800" max="4000" step="100" value="${b.min}">
-      <input type="number" class="band-input sb-max" min="800" max="4000" step="100" value="${b.max}">
-      <input type="number" class="band-input sb-winrate" min="0" max="100" step="0.1" value="${b.winRate||0}">
-      <input type="number" class="band-input sb-showrate" min="0" max="100" step="0.1" value="${b.showRate||0}">
-      <div class="band-summary sb-score">${scr != null ? scr.toFixed(0) : '-'}</div>
+  // 距離区分(芝/ダ別)
+  let distSection = `
+    <div class="surf-tabs">
+      <button class="surf-tab turf active" data-surf-tab="芝" data-target="sire">🌱 芝</button>
+      <button class="surf-tab dirt" data-surf-tab="ダ" data-target="sire">🏜 ダート</button>
+    </div>
+  `;
+  SURFACES.forEach(surf => {
+    distSection += `<div class="surf-pane ${surf === '芝' ? 'turf active' : 'dirt'}" data-surf-pane="${surf}" data-target="sire">
+      <div class="band-table">
+        <div class="band-row sire-band-header">
+          <div>区分</div>
+          <div>勝率(%)</div>
+          <div>複勝率(%)</div>
+          <div>SCORE</div>
+        </div>
+        <div class="sf-bands-list" data-surf="${surf}">
+          ${s.distBands[surf].map((b, i) => renderSireDistRow(b, i, surf)).join('')}
+        </div>
+      </div>
     </div>`;
-  }).join('');
+  });
 
-  // 舞台適性のマトリクス(芝/ダート × 競馬場)
+  // 舞台適性マトリクス
   let stageHTML = `<div class="stage-table-wrap"><table class="stage-table">
     <thead>
       <tr>
@@ -2299,20 +2421,10 @@ function openSireEdit(name, isNew = false) {
     </div>
 
     <div class="form-section">
-      <div class="form-section-title">📏 距離適性(区分別の勝率・複勝率)</div>
-      <div class="band-table">
-        <div class="band-row sire-band-header">
-          <div>区分</div>
-          <div>最小(m)</div>
-          <div>最大(m)</div>
-          <div>勝率(%)</div>
-          <div>複勝率(%)</div>
-          <div>SCORE</div>
-        </div>
-        <div id="sf-dist-list">${distRowsHTML}</div>
-      </div>
+      <div class="form-section-title">📏 距離適性(芝/ダート別 × 区分別)</div>
+      ${distSection}
       <div class="info-text" style="margin-top:8px; margin-bottom:0;">
-        💡 区分の範囲(最小・最大)は変更できます。レース距離がどの区分にも含まれない場合は適性なしと判定されます。
+        💡 芝・ダートのタブを切り替えて、それぞれの距離区分の勝率・複勝率を入力できます。空(0/0)の区分は「データなし」扱いです。
       </div>
     </div>
 
@@ -2326,12 +2438,23 @@ function openSireEdit(name, isNew = false) {
   `;
 
   document.getElementById('sireEditModal').classList.add('active');
+  bindSurfTabs('sire');
   bindSireDistRows();
-  bindSireStageInputs();
+}
+
+function renderSireDistRow(b, idx, surf) {
+  const scr = rateToScore(b.winRate, b.showRate);
+  const altClass = idx % 2 === 1 ? 'alt' : '';
+  return `<div class="band-row sire-band ${altClass}" data-idx="${idx}" data-key="${b.key}" data-surf="${surf}">
+    <div class="band-label">${escapeHtml(b.label)}</div>
+    <input type="number" class="band-input sb-winrate" min="0" max="100" step="0.1" value="${b.winRate||0}">
+    <input type="number" class="band-input sb-showrate" min="0" max="100" step="0.1" value="${b.showRate||0}">
+    <div class="band-summary sb-score">${scr != null ? scr.toFixed(0) : '-'}</div>
+  </div>`;
 }
 
 function bindSireDistRows() {
-  document.querySelectorAll('#sf-dist-list .band-row').forEach(row => {
+  document.querySelectorAll('.sf-bands-list .band-row').forEach(row => {
     row.querySelectorAll('input').forEach(inp => {
       inp.addEventListener('input', () => {
         const wr = parseFloat(row.querySelector('.sb-winrate').value) || 0;
@@ -2342,9 +2465,6 @@ function bindSireDistRows() {
     });
   });
 }
-function bindSireStageInputs() {
-  // 入力時のリアルタイム更新は特になし(保存時に反映)
-}
 
 function saveSireEdit() {
   const newName = document.getElementById('sf-name').value.trim();
@@ -2354,22 +2474,25 @@ function saveSireEdit() {
   s.note = document.getElementById('sf-note').value;
   s.updatedAt = Date.now();
 
-  // 距離区分
-  const distBands = [];
-  document.querySelectorAll('#sf-dist-list .band-row').forEach(row => {
-    const key = row.dataset.key;
-    const label = row.querySelector('.band-label').textContent.trim();
-    distBands.push({
-      key, label,
-      min: parseInt(row.querySelector('.sb-min').value) || 0,
-      max: parseInt(row.querySelector('.sb-max').value) || 0,
-      winRate: parseFloat(row.querySelector('.sb-winrate').value) || 0,
-      showRate: parseFloat(row.querySelector('.sb-showrate').value) || 0,
+  // 距離適性(芝/ダ別)
+  if (!s.distBands || Array.isArray(s.distBands)) s.distBands = defaultSireDistBands();
+  SURFACES.forEach(surf => {
+    s.distBands[surf] = [];
+    document.querySelectorAll(`.sf-bands-list[data-surf="${surf}"] .band-row`).forEach(row => {
+      const key = row.dataset.key;
+      const label = row.querySelector('.band-label').textContent.trim();
+      const def = DEFAULT_BANDS.find(b => b.key === key);
+      s.distBands[surf].push({
+        key, label,
+        min: def ? def.min : 0,
+        max: def ? def.max : 0,
+        winRate: parseFloat(row.querySelector('.sb-winrate').value) || 0,
+        showRate: parseFloat(row.querySelector('.sb-showrate').value) || 0,
+      });
     });
   });
-  s.distBands = distBands;
 
-  // 舞台適性グリッド
+  // 舞台適性
   if (!s.stageGrid) s.stageGrid = defaultSireStageGrid();
   document.querySelectorAll('#sireEditBody .sg-winrate').forEach(inp => {
     const surf = inp.dataset.surf;
@@ -2651,7 +2774,11 @@ function renderJockeyDbList(query = '') {
       totalWins += r.wins || 0;
     });
     const winRate = totalRides > 0 ? (totalWins/totalRides*100).toFixed(1) : '-';
-    const filledBands = (d.bands || []).filter(b => (b.rides||0) > 0).length;
+    let filledTurf = 0, filledDirt = 0;
+    if (d.bands && !Array.isArray(d.bands)) {
+      if (d.bands['芝']) filledTurf = d.bands['芝'].filter(b => (b.rides||0) > 0).length;
+      if (d.bands['ダ']) filledDirt = d.bands['ダ'].filter(b => (b.rides||0) > 0).length;
+    }
     return `
       <div class="db-card">
         <div class="db-card-header">
@@ -2668,7 +2795,8 @@ function renderJockeyDbList(query = '') {
           <span>総合: <strong>${d.overall || 50}</strong></span>
           <span>競馬場騎乗: <strong>${totalRides}</strong></span>
           <span>勝率: <strong>${winRate}%</strong></span>
-          <span>距離区分: <strong>${filledBands}/5入力</strong></span>
+          <span>芝距離: <strong>${filledTurf}/9</strong></span>
+          <span>ダ距離: <strong>${filledDirt}/9</strong></span>
         </div>
       </div>
     `;
@@ -2706,7 +2834,11 @@ function renderSireDbList(query = '') {
   }
 
   list.innerHTML = entries.map(([name, s]) => {
-    const filledDistBands = (s.distBands || []).filter(b => (b.winRate||0) > 0 || (b.showRate||0) > 0).length;
+    let filledTurf = 0, filledDirt = 0;
+    if (s.distBands && !Array.isArray(s.distBands)) {
+      if (s.distBands['芝']) filledTurf = s.distBands['芝'].filter(b => (b.winRate||0) > 0 || (b.showRate||0) > 0).length;
+      if (s.distBands['ダ']) filledDirt = s.distBands['ダ'].filter(b => (b.winRate||0) > 0 || (b.showRate||0) > 0).length;
+    }
     let filledStages = 0;
     SURFACES.forEach(surf => {
       COURSES.forEach(c => {
@@ -2728,8 +2860,9 @@ function renderSireDbList(query = '') {
           </div>
         </div>
         <div class="db-card-stats">
-          <span>距離区分: <strong>${filledDistBands}/5入力</strong></span>
-          <span>舞台適性: <strong>${filledStages}件入力</strong></span>
+          <span>芝距離: <strong>${filledTurf}/9</strong></span>
+          <span>ダ距離: <strong>${filledDirt}/9</strong></span>
+          <span>舞台適性: <strong>${filledStages}件</strong></span>
           <span>利用馬: <strong>${horseUseCount}頭</strong></span>
         </div>
       </div>
@@ -2782,7 +2915,6 @@ function initSelects() {
   });
 }
 
-// イベント
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
